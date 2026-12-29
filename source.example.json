@@ -1,0 +1,17 @@
+{
+  "label": "Brandenburg \u2014 development source",
+  "url": "https://isk.geobasis-bb.de/ows/boris_wfs",
+  "layer": "br:BR_Bodenrichtwert",
+  "id_field": "__feature_id__",
+  "date_field": "stichtag",
+  "value_field": "bodenrichtwert",
+  "name_field": "bodenrichtwertzoneName",
+  "geometry_layer": "br:BR_BodenrichtwertFlaeche",
+  "geometry_link": "gehoertZu",
+  "filter_field": "br:stichtag",
+  "filter_value": "2026-01-01",
+  "sort_field": "",
+  "output_format": "",
+  "fallback_crs": "",
+  "geojson_crs": "EPSG:4326"
+}

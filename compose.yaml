@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: iris
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env}
+      IRIS_PASSWORD: ${IRIS_PASSWORD:?Copy .env.example to .env}
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - iris_data:/var/lib/postgresql/data
+      - ./sql/init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d iris"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build: .
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: iris
+      PGUSER: iris_loader
+      PGPASSWORD: ${IRIS_PASSWORD}
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./reports:/app/reports
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  iris_data:
