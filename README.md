@@ -22,7 +22,7 @@ Open `.env` and set two local development passwords. Do not commit this file. Th
 docker compose up --build -d
 ```
 
-Open **http://localhost:8501**. Database storage survives restarts in a named Docker volume. The host database port is **55432**, avoiding an existing PostgreSQL server on 5432. The app connects to `db:5432` inside Docker; no manual DB_URI is needed.
+Open **http://localhost:8501**. Database storage survives restarts in a named Docker volume. The host database port is **15432**, avoiding an existing PostgreSQL server on 5432. The app connects to `db:5432` inside Docker; no manual DB_URI is needed.
 
 Check startup if required:
 
